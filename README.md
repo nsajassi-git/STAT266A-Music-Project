@@ -1,58 +1,38 @@
-# STAT 266A Music Project: Has Popular Music Gotten Faster?
+# STAT 266A: Has Popular Music Gotten Faster?
 
-An analysis of BPM in Billboard Hot 100 number-one hits from 1958 to 2025, including trends over time and differences across five genre labels.
+Final written report for STAT 266A, Fall 2026. The project analyzes tempo in Billboard Hot 100 number-one hits from 1958 through 2025, including decade and genre comparisons, danceability, and a simple regression.
 
-## Project files
+## Main runbook
 
-- `MusicMidQuatro.qmd` — **main Quarto runbook**, which imports data, cleans it, plots the results, and fits the regression.
-- `MidQAnalysis.R` — optional companion script for interactive R analysis; it does not have to run before the Quarto report.
-- `data/README.md` — data sources, provenance, and licenses.
-- `AGENTS.md` — AI-assistance rules.
-- `STYLE.md` — coding and writing conventions.
-- `renv.lock`, `.Rprofile`, `renv/activate.R`, and `renv/settings.json` — R environment configuration files used to restore the project's package dependencies.
+**[`run-analysis.qmd`](run-analysis.qmd)** is the full final-report runbook. It reads the public data, cleans it, checks key assumptions about the cleaned records, produces all four figures, runs the regression, and explains the results and limitations. It is designed to execute from the repository root without running a separate R script first.
 
-## Reproduce the report from a fresh clone
+`MusicMidQuatro.qmd` is the earlier mid-quarter submission, retained as project history. `MidQAnalysis.R` is an optional exploratory script; it is **not** required to run the final analysis.
 
-1. Clone or download this repository and open the project folder in Positron.
-2. In the R console, run `renv::restore()` to install the recorded package dependencies.
-3. In the terminal, run:
+## Reproduce from a fresh clone
 
-   quarto render MusicMidQuatro.qmd
+1. Install R, Quarto, and Git. Clone this repository and open the repository folder in Positron or RStudio.
+2. From the repository root, restore its R environment:
 
-4. Open the generated `MusicMidQuatro.html` file.
+   ```r
+   renv::restore()
+   ```
 
-An internet connection is required to download the public Billboard dataset.
+3. Render the final report from the repository root:
 
-## Reproducibility verification
+   ```sh
+   quarto render run-analysis.qmd
+   ```
 
-On November 24, 2026, the project was tested in a separate, freshly extracted copy of the repository using R 4.6.1.
+4. Open the resulting `run-analysis.html`. No manually prepared data files or prior workspace objects are needed.
 
-- `renv::restore()` successfully installed the project dependencies.
-- `renv::status()` reported no issues.
-- `quarto render MusicMidQuatro.qmd` completed successfully and generated the HTML report.
+The report downloads the source CSV from TidyTuesday at render time, so an internet connection is required. The [`renv.lock`](renv.lock) records package dependencies. If needed, install `renv` in R before step 2 using `install.packages("renv")`.
 
-### One-time setup by project author
+## Dataset and results
 
-With this repository folder open in Positron, run these commands in the R console if `renv` has not already been initialized:
+The [data README](data/README.md) documents sources, provenance, reuse notes, and limitations. The project downloads the publicly available Billboard CSV rather than committing a rewritten raw dataset.
 
-```r
-install.packages("renv") # only if it is not installed
-renv::init(bare = TRUE)
-renv::install(c("readr", "ggplot2", "knitr", "rmarkdown"))
-renv::snapshot(prompt = FALSE)
-renv::status()
-```
+The source contains 1,177 songs and 105 variables. After excluding records with missing BPM or year, the main analysis uses 1,175 songs. The single-label five-genre plot uses 1,002 songs. The simple linear regression estimates approximately +0.078 BPM per year, with R-squared about 0.0035; this is an association rather than a causal effect.
 
-If R prompts for a restart after initialization, restart R and continue the remaining commands. Commit `renv.lock`, `renv/activate.R`, and, if created, `renv/settings.json`. Do not commit the `renv/library/` folder. Then clone into **a different folder**, run `renv::restore()`, and render the Quarto file there.
+## Feedback and AI disclosure
 
-## Data and results
-
-The report downloads TidyTuesday's August 26, 2025 `billboard.csv` instead of storing a modified raw CSV. See `data/README.md` for sources, credits, and license notes.
-
-The earlier mid-quarter render reported 1,177 rows and 105 variables, 2 missing BPM values, and 88 missing genre labels. The main analysis uses 1,175 rows after excluding records missing BPM or year. The five exact single-label genres contribute 1,002 rows to the genre boxplot. Each render prints checks that reviewers can compare to these figures.
-
-The preliminary regression showed an estimated increase of about 0.078 BPM per year, but a very small R-squared (about 0.0035). This is an association, not a causal finding. Limitations include a sample restricted to number-one hits, overlapping genre labels, and unusually low BPM values.
-
-## AI use
-
-ChatGPT helped brainstorm, organize the Quarto report, and prepare repository documentation. I am responsible for running the code, verifying the results, and reviewing the changes.
+See **Feedback and revisions**, **Contribution statement**, and **AI use** at the end of [`run-analysis.qmd`](run-analysis.qmd). The report discusses proposal and mid-quarter revisions, peer-review feedback, and improvements made after preparing the final presentation.
