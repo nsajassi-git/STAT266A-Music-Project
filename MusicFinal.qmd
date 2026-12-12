@@ -278,3 +278,9 @@ I've been working on this project solo. I chose the music research question, ran
 ## AI use
 
 I used ChatGPT to help understand and organize the quatro format and understand some of the R output. I wrote and ran the analysis in Positron and reviewed the plots and regression output myself.
+
+## AI Reflection
+
+AI was pretty helpful throughout this project especially since I was still getting comfortable with R, Quarto, and interpreting statistical results. I mainly used ChatGPT to help organize my report, troubleshoot code, and understand what my regression results actually meant. One thing I found particularly helpful was learning the difference between statistical significance and how much variation a model actually explains. For example, my regression had a statistically significant p-value, but a very low R-squared, and working through that helped me understand why those two things aren't necessarily contradictory. AI also helped me figure out ways to check my data cleaning and improve my visualizations based on peer feedback.
+
+At the same time, AI definitely wasn't always right and sometimes made things more complicated than they needed to be. There were a few times when it gave me instructions that didn't match how my files or Positron were set up, which led to some unnecessary troubleshooting. It also occasionally suggested extra steps or files that weren't really needed for the analysis. I learned pretty quickly that I couldn't just follow every suggestion without checking it myself. Looking back, I think AI did help me learn, especially when I used it to explain concepts instead of just giving me code. If I did another project like this, I'd spend more time trying to work through problems myself first and use AI more as a resource for checking my understanding and getting unstuck.
